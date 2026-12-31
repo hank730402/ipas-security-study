@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPAS 資訊安全工程師（初級）讀書講義：第 10 週</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+ font-size:17px;line-height:1.75;color:#212121;background:#fafafa;margin:0;padding:20px 16px 60px}
+main{max-width:820px;margin:0 auto;background:#fff;padding:24px 22px;border-radius:12px;
+ box-shadow:0 1px 6px rgba(0,0,0,.08)}
+h1{font-size:1.55em;line-height:1.4;border-bottom:3px solid #d32f2f;padding-bottom:.3em}
+h2{font-size:1.3em;margin-top:1.6em;border-bottom:1px solid #e0e0e0;padding-bottom:.2em}
+h3{font-size:1.12em;margin-top:1.3em}
+a{color:#1565c0;word-break:break-all}
+code{background:#f1f1f1;padding:.1em .35em;border-radius:4px;font-size:.92em;word-break:break-all}
+pre{background:#263238;color:#eceff1;padding:14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;color:inherit}
+blockquote{border-left:4px solid #ffb300;background:#fff8e1;margin:1em 0;padding:.5em 1em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0}
+table{border-collapse:collapse;min-width:100%;font-size:.95em}
+th,td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eceff1}
+tr:nth-child(even) td{background:#fafafa}
+mark{padding:.05em .15em;border-radius:3px}
+li{margin:.35em 0}
+input[type=checkbox]{transform:scale(1.25);margin-right:.5em}
+.legend{background:#f5f5f5;border:1px solid #e0e0e0;border-radius:8px;padding:10px 16px;font-size:.95em;margin-bottom:1.2em}
+@media(max-width:600px){body{font-size:16px;padding:10px 6px 40px}main{padding:16px 14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="legend"><strong>顏色圖例：</strong><span style="color:#d32f2f"><strong>紅色粗體＝要背的重點</strong></span>　<mark style="background:#fff59d">黃底＝常考陷阱</mark>　<span style="color:#1565c0"><strong>藍色＝重點整理／速記</strong></span>　<span style="color:#2e7d32"><strong>綠色＝答案解析</strong></span></div>
+<h1>iPAS 資訊安全工程師（初級）讀書講義：第 10 週</h1>
+<h2><span style="color:#1565c0"><strong>本週主題：考前衝刺——易混淆觀念對照、速記清單與應考提醒</strong></span></h2>
+<p>最後一週不學新東西，只做三件事：把容易混淆的觀念並排看清楚、把必背重點壓縮成一句話、把作息與應考流程安排好。考試 2027-05-22，兩科各 50 題單選、75 分鐘，平均 70 分且每科不低於 60 分。考前衝刺的目標是「會的不要錯、混的能分清」，這往往比多讀一章更值分。</p>
+<h2>學習目標</h2>
+<ul>
+<li>能不假思索區分十組以上易混淆觀念，並說出判斷關鍵字</li>
+<li>能用速記清單在 30 分鐘內複習兩科核心重點</li>
+<li>能安排考前一週作息，避免熬夜與臨考前大量刷題</li>
+<li>能列出應考當天要帶的物品與答題節奏，不因流程失誤失分</li>
+</ul>
+<h2>1. 易混淆觀念對照表</h2>
+<p>使用方法：遮住右欄，先自己說差異，再對照。哪一組說不出來，就回去翻對應週次講義，只看那一節，不要整章重讀。</p>
+<h3>1.1 IDS vs IPS</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>IDS（入侵偵測系統）</th>
+<th>IPS（入侵防禦系統）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要動作</td>
+<td>偵測並告警</td>
+<td>偵測並主動阻擋</td>
+</tr>
+<tr>
+<td>部署位置</td>
+<td>通常旁路監聽流量副本</td>
+<td>串接在流量路徑上（inline）</td>
+</tr>
+<tr>
+<td>對流量的影響</td>
+<td>不影響正常流量</td>
+<td>設定錯誤可能誤擋正常流量</td>
+</tr>
+<tr>
+<td>關鍵字</td>
+<td>「發現、告警、紀錄」</td>
+<td>「攔截、阻擋、丟棄封包」</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱：選項把 IDS 寫成「自動阻擋攻擊」是錯的。只偵測不阻擋，是 IDS 的定義。</mark></p>
+</blockquote>
+<h3>1.2 對稱加密 vs 非對稱加密</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>對稱加密</th>
+<th>非對稱加密</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金鑰</td>
+<td>加密與解密同一把</td>
+<td>公鑰與私鑰一對</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>快，適合大量資料</td>
+<td>慢，適合小量資料與金鑰交換</td>
+</tr>
+<tr>
+<td>主要難題</td>
+<td>金鑰如何安全配送</td>
+<td>運算成本高</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>檔案、磁碟、傳輸內容加密</td>
+<td>金鑰交換、數位簽章、身分鑑別</td>
+</tr>
+<tr>
+<td>實務做法</td>
+<td>兩者混合：非對稱交換對稱金鑰，再用對稱加密內容</td>
+<td>同左</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱：「非對稱加密速度快、適合加密大檔案」寫反了。快的是對稱。</mark></p>
+</blockquote>
+<h3>1.3 完整備份 vs 增量備份 vs 差異備份</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>完整備份</th>
+<th>增量備份</th>
+<th>差異備份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>備份內容</td>
+<td>全部資料</td>
+<td>上次備份（不論種類）後變更的部分</td>
+<td>上次完整備份後變更的部分</td>
+</tr>
+<tr>
+<td>備份速度／空間</td>
+<td>最慢、佔最多</td>
+<td>最快、佔最少</td>
+<td>介於兩者之間</td>
+</tr>
+<tr>
+<td>還原方式</td>
+<td>只需該份完整備份</td>
+<td>完整備份＋每份增量依序還原</td>
+<td>完整備份＋最新一份差異</td>
+</tr>
+<tr>
+<td>還原速度</td>
+<td>最快</td>
+<td>最慢，鏈斷一份就出問題</td>
+<td>較快</td>
+</tr>
+</tbody>
+</table></div>
+<p>記憶法：增量看「上一次」，差異看「上次完整」。題目問還原要幾份，增量最多、差異只要兩份。</p>
+<h3>1.4 RTO vs RPO</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>RTO（恢復時間目標）</th>
+<th>RPO（恢復點目標）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>問的問題</td>
+<td>多久之內要恢復運作？</td>
+<td>最多可以遺失多久的資料？</td>
+</tr>
+<tr>
+<td>方向</td>
+<td>向未來看：故障後到恢復的時間</td>
+<td>向過去看：能回到哪個時間點</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>系統需在 4 小時內恢復</td>
+<td>資料最多遺失 1 小時</td>
+</tr>
+<tr>
+<td>影響設計</td>
+<td>備援架構、復原人力與流程</td>
+<td>備份頻率、資料同步方式</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱：把 RPO 寫成「恢復所需時間」是經典互換。記法：RTO 的 T 是 Time（時間長度），RPO 的 P 是 Point（時間點）。</mark></p>
+</blockquote>
+<h3>1.5 MAC vs DAC vs RBAC</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>MAC（強制存取控制）</th>
+<th>DAC（自主存取控制）</th>
+<th>RBAC（角色型存取控制）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>誰決定權限</td>
+<td>系統依安全標籤與等級</td>
+<td>資源擁有者自行決定</td>
+<td>管理者依職務角色指派</td>
+</tr>
+<tr>
+<td>彈性</td>
+<td>最低、最嚴格</td>
+<td>最高、最寬鬆</td>
+<td>介於兩者，利於管理</td>
+</tr>
+<tr>
+<td>典型場景</td>
+<td>軍事、高度機密環境</td>
+<td>個人檔案分享</td>
+<td>企業依職位授權</td>
+</tr>
+<tr>
+<td>關鍵字</td>
+<td>標籤、等級、強制</td>
+<td>擁有者、自主分享</td>
+<td>角色、職務、群組</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.6 病毒 vs 蠕蟲 vs 木馬</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>病毒</th>
+<th>蠕蟲</th>
+<th>木馬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>傳播方式</td>
+<td>附著在檔案上，靠執行檔案傳播</td>
+<td>自行透過網路大量複製傳播</td>
+<td>偽裝成正常程式，誘騙安裝</td>
+</tr>
+<tr>
+<td>是否需使用者動作</td>
+<td>通常需要執行受感染檔案</td>
+<td>不需要，可自動擴散</td>
+<td>需要使用者下載或執行</td>
+</tr>
+<tr>
+<td>主要目的</td>
+<td>破壞、感染其他檔案</td>
+<td>快速擴散、佔用資源</td>
+<td>開後門、竊取資料、遠端控制</td>
+</tr>
+<tr>
+<td>關鍵字</td>
+<td>寄生、附著</td>
+<td>自我複製、網路擴散</td>
+<td>偽裝、後門</td>
+</tr>
+</tbody>
+</table></div>
+<p>補充：勒索軟體加密檔案勒索贖金；間諜軟體偷偷蒐集資訊；rootkit 隱藏自身與其他惡意程式的存在。題目給行為描述，先判斷「怎麼傳播、要不要人去點」。</p>
+<h3>1.7 弱點掃描 vs 滲透測試</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>弱點掃描</th>
+<th>滲透測試</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>找出已知弱點與設定問題</td>
+<td>實際嘗試入侵，驗證可利用性與影響</td>
+</tr>
+<tr>
+<td>方式</td>
+<td>自動化工具比對弱點資料庫</td>
+<td>人工加工具，模擬攻擊者手法</td>
+</tr>
+<tr>
+<td>深度</td>
+<td>廣而淺，可能有誤報</td>
+<td>窄而深，證明真的攻得進去</td>
+</tr>
+<tr>
+<td>風險</td>
+<td>較低</td>
+<td>較高，需事先授權與範圍約定</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱：未經授權就做滲透測試，即使出於好意也可能違法。授權與範圍是滲透測試的前提，常出在選項裡。</mark></p>
+</blockquote>
+<h3>1.8 IaaS vs PaaS vs SaaS 責任分工</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>責任項目</th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>機房、硬體、虛擬化</td>
+<td>服務商</td>
+<td>服務商</td>
+<td>服務商</td>
+</tr>
+<tr>
+<td>作業系統</td>
+<td>客戶</td>
+<td>服務商</td>
+<td>服務商</td>
+</tr>
+<tr>
+<td>執行環境／中介軟體</td>
+<td>客戶</td>
+<td>服務商</td>
+<td>服務商</td>
+</tr>
+<tr>
+<td>應用程式</td>
+<td>客戶</td>
+<td>客戶（自己開發的程式）</td>
+<td>服務商</td>
+</tr>
+<tr>
+<td>資料與帳號權限</td>
+<td>客戶</td>
+<td>客戶</td>
+<td>客戶</td>
+</tr>
+</tbody>
+</table></div>
+<p>記憶法：越往 SaaS，客戶管的越少；但最底下那列永遠是客戶——資料是你的，帳號是你的，責任跑不掉。</p>
+<h3>1.9 WPA2 vs WPA3（與 WEP）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>WEP</th>
+<th>WPA2</th>
+<th>WPA3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安全性</td>
+<td>已被破解，不可使用</td>
+<td>目前廣泛使用，正確設定下可接受</td>
+<td>較新，保護更強</td>
+</tr>
+<tr>
+<td>個人模式認證</td>
+<td>弱</td>
+<td>預先共享金鑰（PSK）</td>
+<td>同步認證（SAE），更抗離線猜測</td>
+</tr>
+<tr>
+<td>企業模式</td>
+<td>不適用</td>
+<td>搭配 802.1X 驗證</td>
+<td>搭配 802.1X 驗證</td>
+</tr>
+<tr>
+<td>考點</td>
+<td>看到 WEP 選「不安全」</td>
+<td>密碼太弱仍可被猜</td>
+<td>新設備優先選 WPA3</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱：無線加密再強，密碼設得太簡單或用預設值，仍會被攻破。題目常把「用了 WPA3 就絕對安全」設為錯誤選項。</mark></p>
+</blockquote>
+<h3>1.10 其他高頻對照（快速版）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>概念組</th>
+<th>A</th>
+<th>B</th>
+<th>一句話區分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCP vs DRP</td>
+<td>營運持續計畫</td>
+<td>災難復原計畫</td>
+<td>BCP 保業務流程，DRP 救 IT 系統</td>
+</tr>
+<tr>
+<td>XSS vs CSRF</td>
+<td>跨站腳本</td>
+<td>跨站請求偽造</td>
+<td>XSS 在瀏覽器跑惡意腳本；CSRF 借已登入身分發請求</td>
+</tr>
+<tr>
+<td>雜湊 vs 加密</td>
+<td>單向，不可還原</td>
+<td>可用金鑰還原</td>
+<td>密碼存雜湊加鹽，不存加密結果</td>
+</tr>
+<tr>
+<td>認證 vs 授權</td>
+<td>證明你是誰</td>
+<td>決定你能做什麼</td>
+<td>先認證、後授權，順序不可換</td>
+</tr>
+<tr>
+<td>威脅 vs 弱點</td>
+<td>可能造成損害的來源</td>
+<td>系統自身的缺陷</td>
+<td>弱點被威脅利用，才形成風險</td>
+</tr>
+<tr>
+<td>DoS vs DDoS</td>
+<td>單一來源阻斷服務</td>
+<td>多來源分散式攻擊</td>
+<td>差別在攻擊來源數量與規模</td>
+</tr>
+<tr>
+<td>釣魚 vs 魚叉式釣魚</td>
+<td>大量亂槍打鳥</td>
+<td>針對特定對象客製</td>
+<td>後者更難識破，常用於假冒主管詐騙</td>
+</tr>
+<tr>
+<td>備份 vs 備援</td>
+<td>資料副本，事後還原</td>
+<td>待命系統，快速接手</td>
+<td>備份救資料，備援保服務不中斷</td>
+</tr>
+</tbody>
+</table></div>
+<h2><span style="color:#1565c0"><strong>2. 速記清單（一句話重點）</strong></span></h2>
+<p>考前每天念一遍，念到能不看稿自己說出來為止。</p>
+<p><span style="color:#d32f2f"><strong>管理科</strong></span></p>
+<ul>
+<li>CIA：機密性防偷看、完整性防竄改、可用性保能用。</li>
+<li>PDCA：規劃、執行、查核、改善，循環不止。</li>
+<li>風險處理四種：降低、轉移、避免、接受；保險是轉移。</li>
+<li>認證三因素：知道的、擁有的、生物特徵；跨類才算多因素。</li>
+<li>最小權限＋職責分離＋需要知道，是存取控制三大原則。</li>
+<li>私鑰簽章、公鑰驗證；公鑰加密、私鑰解密。</li>
+<li>事件處理：準備、偵測、圍堵、根除、復原、檢討。</li>
+<li>BCP 保業務、DRP 救系統；RTO 看恢復時間、RPO 看遺失資料。</li>
+<li>個資蒐集要告知、有目的、最小化，並給當事人查詢與刪除等權利。</li>
+<li>沒演練過的應變計畫，等於沒有計畫。</li>
+</ul>
+<p><span style="color:#d32f2f"><strong>技術科</strong></span></p>
+<ul>
+<li>DMZ 放對外服務，內網不直接暴露；防火牆擋不了一切。</li>
+<li>IDS 只偵測告警，IPS 還會主動阻擋。</li>
+<li>對稱快但金鑰難送，非對稱慢但能交換金鑰與簽章，實務混合用。</li>
+<li>SQL 注入用參數化查詢防；XSS 用輸出編碼防；輸入一律驗證。</li>
+<li>病毒靠檔案、蠕蟲自己跑、木馬靠偽裝。</li>
+<li>弱點掃描找問題，滲透測試證明攻得進去，且必須先授權。</li>
+<li>增量看上次、差異看上次完整；還原增量最麻煩。</li>
+<li>雲端越往 SaaS 管越少，但資料與帳號永遠是客戶責任。</li>
+<li>WEP 不可用，WPA3 優先，密碼弱什麼加密都沒用。</li>
+<li>修補、改預設密碼、關不必要服務、最小權限——基本功最常考。</li>
+</ul>
+<h2>3. 考前一週作息與應考提醒</h2>
+<h3>3.1 考前一週安排（以 2027-05-22 考試為準）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>時間</th>
+<th>做什麼</th>
+<th>不做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>考前 7–5 天</td>
+<td>每天一科計時模擬＋錯題歸類；只補錯題主題</td>
+<td>不再讀全新章節</td>
+</tr>
+<tr>
+<td>考前 4–3 天</td>
+<td>對照表與速記清單反覆看；錯題本全冊重測</td>
+<td>不熬夜趕進度</td>
+</tr>
+<tr>
+<td>考前 2 天</td>
+<td>輕量複習：速記清單、錯題本標記頁</td>
+<td>不做整份新題目打擊信心</td>
+</tr>
+<tr>
+<td>考前 1 天</td>
+<td>準備證件與文具、確認考場路線與報到時間；早睡</td>
+<td>不臨時抱佛腳到半夜</td>
+</tr>
+<tr>
+<td>考試當天</td>
+<td>提早到場、正常吃早餐、兩科之間休息放空</td>
+<td>不與人對答案影響下一科</td>
+</tr>
+</tbody>
+</table></div>
+<p>作息原則：這週把睡眠時間調整到與考試日一致，早上腦袋清醒比多讀兩小時重要。咖啡因照平常習慣，不要考試當天突然加量。運動維持輕量即可，不要考前激烈運動到疲勞或受傷。</p>
+<h3>3.2 應考提醒</h3>
+<ul>
+<li><span style="color:#d32f2f"><strong>證件與用品</strong></span>：依准考證規定攜帶身分證件與准考證，提前一晚放進包包；文具依考場規定準備，不要假設現場會提供。</li>
+<li><span style="color:#d32f2f"><strong>時間分配</strong></span>：每科 50 題、75 分鐘，第一輪先求做完、標記難題，第二輪再回頭，最後留 5 分鐘檢查漏答。</li>
+<li><span style="color:#d32f2f"><strong>反向題</strong></span>：看到「錯誤、不正確、不適當、不屬於」先圈起來，心中默念「找錯的」。</li>
+<li><span style="color:#d32f2f"><strong>不留空</strong></span>：不會的題目刪去明顯錯誤選項後猜一個，留空保證零分。</li>
+<li><span style="color:#d32f2f"><strong>不改直覺</strong></span>：除非找到明確理由，不要在最後幾分鐘大量改答案。</li>
+<li><span style="color:#d32f2f"><strong>兩科獨立</strong></span>：第一科考得如何都不要影響第二科；每科 60 分門檻，穩定發揮比冒險重要。</li>
+<li><span style="color:#d32f2f"><strong>身體狀態</strong></span>：提早到場熟悉環境，考試中若緊張，先做會的題目找回節奏。</li>
+</ul>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱（應考版）：考前一天讀到半夜，隔天反應變慢，刪去法與反向題判斷都會出錯。睡眠本身就是得分策略的一部分。</mark></p>
+</blockquote>
+<h3>3.3 最後檢查：把分數守住</h3>
+<p>衝刺週最容易犯的錯，是不斷找新題目、新名詞，結果把原本會的觀念也弄混。正確做法是收斂：只看錯題本、對照表與速記清單，遇到沒見過的名詞先判斷它屬於哪個主題，再用基本原則推論，不要因為陌生就慌。考試中一定會出現沒背過的情境，但命題者考的通常仍是前八週的核心原則，只是換了公司名稱、產業或設備名稱。先找關鍵字、再想定義、最後用刪去法，這套流程比臨場想起某個冷門名詞更可靠。</p>
+<p>也要預先接受：50 題裡本來就會有幾題不確定。及格門檻是平均 70 分且每科不低於 60 分，不需要滿分，也不需要每題都百分之百確定。把確定會的題目穩穩拿下、混淆題靠對照表分清、不會的題目刪去後猜一個，就是最合理的得分策略。若某一科自覺考得不順，更要在休息時間把情緒切斷，因為第二科仍是獨立計分，帶著上一科的懊惱進考場，只會讓反向題與長情境題更容易看錯。</p>
+<p>考前最後一次模擬若分數不理想，先看錯因而不是先看總分：是看錯題意、觀念混淆，還是時間不夠？看錯就練圈關鍵字，混淆就回對照表，時間不夠就練第一輪取捨。針對錯因修正一次，比再刷三份題目更有效。模擬分數只是診斷工具，不是預言；歷屆題難度與正式考試也不完全相同，不要用單次分數否定整個準備過程。</p>
+<h2><span style="color:#1565c0"><strong>4. 重點整理表（衝刺總表）</strong></span></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>若題目出現關鍵字</th>
+<th>立刻想到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只告警、不阻擋</td>
+<td>IDS</td>
+</tr>
+<tr>
+<td>串接、主動丟棄封包</td>
+<td>IPS</td>
+</tr>
+<tr>
+<td>同一把金鑰、速度快</td>
+<td>對稱加密</td>
+</tr>
+<tr>
+<td>公私鑰、簽章</td>
+<td>非對稱加密</td>
+</tr>
+<tr>
+<td>上次備份後變更</td>
+<td>增量備份</td>
+</tr>
+<tr>
+<td>上次完整備份後變更</td>
+<td>差異備份</td>
+</tr>
+<tr>
+<td>恢復需時</td>
+<td>RTO</td>
+</tr>
+<tr>
+<td>可遺失資料量</td>
+<td>RPO</td>
+</tr>
+<tr>
+<td>擁有者自行分享</td>
+<td>DAC</td>
+</tr>
+<tr>
+<td>安全標籤、強制</td>
+<td>MAC</td>
+</tr>
+<tr>
+<td>依職務角色授權</td>
+<td>RBAC</td>
+</tr>
+<tr>
+<td>自行透過網路複製</td>
+<td>蠕蟲</td>
+</tr>
+<tr>
+<td>偽裝成正常程式</td>
+<td>木馬</td>
+</tr>
+<tr>
+<td>自動掃描已知弱點</td>
+<td>弱點掃描</td>
+</tr>
+<tr>
+<td>模擬攻擊、需授權</td>
+<td>滲透測試</td>
+</tr>
+<tr>
+<td>只用軟體、不用管系統</td>
+<td>SaaS</td>
+</tr>
+<tr>
+<td>已破解、不可用</td>
+<td>WEP</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. 練習題（10 題，混合兩科、綜合判斷）</h2>
+<ol>
+<li>
+<p>某設備部署在網路路徑上，偵測到攻擊流量時直接丟棄封包。這是？
+   (A) IDS (B) IPS (C) SIEM (D) 弱點掃描器</p>
+</li>
+<li>
+<p>公司要求「故障後 2 小時內恢復服務，且資料最多遺失 15 分鐘」。下列對應何者正確？
+   (A) RTO 為 15 分鐘、RPO 為 2 小時
+   (B) RTO 為 2 小時、RPO 為 15 分鐘
+   (C) 兩者都是 RTO
+   (D) 兩者都是 RPO</p>
+</li>
+<li>
+<p>週一做完整備份，週二、週三各做一次增量備份。週三晚間要還原到週三狀態，需要？
+   (A) 只需週三增量備份
+   (B) 週一完整備份＋週三增量備份
+   (C) 週一完整備份＋週二增量＋週三增量
+   (D) 只需週一完整備份</p>
+</li>
+<li>
+<p>惡意程式不需使用者點擊，自動掃描網路並複製到其他主機。這最符合？
+   (A) 病毒 (B) 木馬 (C) 蠕蟲 (D) 間諜軟體</p>
+</li>
+<li>
+<p>下列何者錯誤？
+   (A) RBAC 依角色授權，利於企業管理
+   (B) MAC 由系統依安全標籤強制執行
+   (C) DAC 由資源擁有者決定分享對象
+   (D) RBAC 的權限由每位使用者自行任意調整</p>
+</li>
+<li>
+<p>企業想驗證「攻擊者是否真的能從外網攻入內部資料庫」，應安排？
+   (A) 弱點掃描 (B) 滲透測試 (C) 日誌備份 (D) 密碼強度檢查</p>
+</li>
+<li>
+<p>使用者已登入銀行網站，瀏覽惡意頁面後，瀏覽器在不知情下向銀行發出轉帳請求。這是？
+   (A) XSS (B) CSRF (C) SQL 注入 (D) 緩衝區溢位</p>
+</li>
+<li>
+<p>關於雲端責任，下列何者正確？
+   (A) 使用 SaaS 後，帳號權限由服務商全權負責
+   (B) 使用 IaaS 時，作業系統修補通常由客戶負責
+   (C) 使用 PaaS 時，客戶自己寫的程式漏洞由服務商負責
+   (D) 資料外洩責任在任何模型下都與客戶無關</p>
+</li>
+<li>
+<p>辦公室無線網路仍使用 WEP 且密碼多年未改。下列處置何者最不適當？
+   (A) 升級至 WPA2 或 WPA3
+   (B) 更換為強密碼並定期檢討
+   (C) 企業環境導入 802.1X 認證
+   (D) 繼續使用 WEP，只要不公開密碼即可</p>
+</li>
+<li>
+<p>災難發生後，公司依計畫讓客服業務改由異地辦公室持續運作，IT 部門同時重建伺服器。前者主要屬於？
+    (A) DRP (B) BCP (C) PDCA 的 Check (D) 風險轉移</p>
+</li>
+</ol>
+<h3><span style="color:#2e7d32"><strong>答案與解析</strong></span></h3>
+<ol>
+<li><span style="color:#d32f2f"><strong>(B)</strong></span> 串接在路徑上並主動阻擋是 IPS；IDS 只偵測告警，SIEM 是日誌關聯平台。</li>
+<li><span style="color:#d32f2f"><strong>(B)</strong></span> 恢復需時是 RTO（2 小時），可遺失資料量是 RPO（15 分鐘），方向不可互換。</li>
+<li><span style="color:#d32f2f"><strong>(C)</strong></span> 增量備份只存上次備份後的變更，還原需完整備份加每一份增量依序套用。</li>
+<li><span style="color:#d32f2f"><strong>(C)</strong></span> 不需使用者動作、自行透過網路複製擴散是蠕蟲；病毒需附著檔案，木馬靠偽裝誘騙。</li>
+<li><span style="color:#d32f2f"><strong>(D)</strong></span> RBAC 由管理者依角色指派權限，使用者不能自行任意調整；其餘三項皆正確。</li>
+<li><span style="color:#d32f2f"><strong>(B)</strong></span> 要證明真的攻得進去並評估影響，需滲透測試（且須事先授權）；弱點掃描只列出已知弱點。</li>
+<li><span style="color:#d32f2f"><strong>(B)</strong></span> 借已登入身分在不知情下發出請求是 CSRF；XSS 是在瀏覽器執行惡意腳本，成因不同。</li>
+<li><span style="color:#d32f2f"><strong>(B)</strong></span> IaaS 中作業系統以上由客戶負責；SaaS 的帳號與資料、PaaS 的自寫程式，責任都在客戶。</li>
+<li><span style="color:#d32f2f"><strong>(D)</strong></span> WEP 已被破解，不公開密碼也擋不住；應升級加密、換強密碼，企業環境可用 802.1X。</li>
+<li><span style="color:#d32f2f"><strong>(B)</strong></span> 讓業務流程持續運作是 BCP；重建伺服器才是 DRP，兩者層級不同。</li>
+</ol>
+<h2>6. 本週複習清單</h2>
+<ul>
+<li><input type="checkbox" disabled> 十組對照表遮住一欄，能自己說出差異與關鍵字</li>
+<li><input type="checkbox" disabled> 速記清單能不看稿說出八成以上</li>
+<li><input type="checkbox" disabled> 錯題本全冊重測，舊錯題不再錯同一觀念</li>
+<li><input type="checkbox" disabled> 完成最後一次兩科計時模擬，節奏穩定、不留空</li>
+<li><input type="checkbox" disabled> 考前一週睡眠時間與考試日一致，不熬夜</li>
+<li><input type="checkbox" disabled> 准考證、證件、文具提前一晚備妥，考場路線確認</li>
+<li><input type="checkbox" disabled> 記住答題節奏：第一輪做完標記、第二輪回頭、最後檢查</li>
+<li><input type="checkbox" disabled> 考試當天提早到場，兩科之間不對答案</li>
+</ul>
+</main>
+</body>
+</html>

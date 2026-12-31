@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 週講義：事件管理、營運持續與資安法規</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+ font-size:17px;line-height:1.75;color:#212121;background:#fafafa;margin:0;padding:20px 16px 60px}
+main{max-width:820px;margin:0 auto;background:#fff;padding:24px 22px;border-radius:12px;
+ box-shadow:0 1px 6px rgba(0,0,0,.08)}
+h1{font-size:1.55em;line-height:1.4;border-bottom:3px solid #d32f2f;padding-bottom:.3em}
+h2{font-size:1.3em;margin-top:1.6em;border-bottom:1px solid #e0e0e0;padding-bottom:.2em}
+h3{font-size:1.12em;margin-top:1.3em}
+a{color:#1565c0;word-break:break-all}
+code{background:#f1f1f1;padding:.1em .35em;border-radius:4px;font-size:.92em;word-break:break-all}
+pre{background:#263238;color:#eceff1;padding:14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;color:inherit}
+blockquote{border-left:4px solid #ffb300;background:#fff8e1;margin:1em 0;padding:.5em 1em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0}
+table{border-collapse:collapse;min-width:100%;font-size:.95em}
+th,td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eceff1}
+tr:nth-child(even) td{background:#fafafa}
+mark{padding:.05em .15em;border-radius:3px}
+li{margin:.35em 0}
+input[type=checkbox]{transform:scale(1.25);margin-right:.5em}
+.legend{background:#f5f5f5;border:1px solid #e0e0e0;border-radius:8px;padding:10px 16px;font-size:.95em;margin-bottom:1.2em}
+@media(max-width:600px){body{font-size:16px;padding:10px 6px 40px}main{padding:16px 14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="legend"><strong>顏色圖例：</strong><span style="color:#d32f2f"><strong>紅色粗體＝要背的重點</strong></span>　<mark style="background:#fff59d">黃底＝常考陷阱</mark>　<span style="color:#1565c0"><strong>藍色＝重點整理／速記</strong></span>　<span style="color:#2e7d32"><strong>綠色＝答案解析</strong></span></div>
+<h1>第 4 週講義：事件管理、營運持續與資安法規</h1>
+<p><span style="color:#d32f2f"><strong>科目：資訊安全管理概論</strong></span>
+<span style="color:#d32f2f"><strong>考試提醒：</strong></span> 2027-05-22，兩科各 50 題單選、75 分鐘，平均 70 分且每科不低於 60 分。本週三個主題——事件管理、營運持續（BCP/DRP）、法規與個資法——是管理科的「情境與名詞分辨」大戶：題目常給一段事故描述，問你現在處於哪個階段、下一步該做什麼，或給兩個相似名詞要你選正確定義。讀法是先把流程順序背熟，再用例子理解每一步的目的。</p>
+<h2>一、學習目標</h2>
+<p>讀完本週，你應該能夠：</p>
+<ul>
+<li>依序說出事件應變的完整流程，並判斷情境處於哪個階段。</li>
+<li>分辨「事件（event）」與「資安事故／事件（incident）」的差別。</li>
+<li>比較 BCP 與 DRP 的範圍與目的，不再混用。</li>
+<li>用 RTO、RPO 描述復原目標，並依業務需求判斷何者較嚴格。</li>
+<li>說明備份策略的基本概念：3-2-1 原則、完整／增量／差異備份的差別、還原測試的重要性。</li>
+<li>說明資通安全管理法的適用對象與核心要求。</li>
+<li>說明個人資料保護法的告知義務、當事人權利與資料外洩通報原則。</li>
+</ul>
+<hr />
+<h2>二、逐節講解</h2>
+<h3>第 1 節：事件管理——先分清 event 與 incident</h3>
+<p>系統每天產生大量<span style="color:#d32f2f"><strong>事件（event）</strong></span>：有人登入、檔案被開啟、防火牆擋下一筆連線。絕大多數事件是正常活動。只有當事件顯示系統或資料可能已遭受危害、需要處理時，才升級為<span style="color:#d32f2f"><strong>資安事故（incident）</strong></span>，例如帳號在深夜從國外大量下載資料、伺服器被植入勒索軟體。</p>
+<p><span style="color:#d32f2f"><strong>事件管理（Incident Management）</strong></span> 是組織事先規劃好的一套流程，讓事故發生時不靠臨場反應，而能有秩序地控制損害、恢復服務、並從中學習。事先要有：應變計畫文件、應變團隊與聯絡名單（誰負責技術處理、誰負責對外說明、誰有權決定停機）、通報管道（員工發現可疑狀況要找誰），並定期演練。</p>
+<p>白話例子：大樓火災應變不是起火才想辦法，而是事先有逃生路線、滅火器位置、集合點與演習。資安事件應變同理：勒索軟體爆發的當下才開始找「備份在哪、誰能決定斷網」，通常已經太遲。</p>
+<h3>第 2 節：事件應變流程——六個階段</h3>
+<p>常見的應變流程（與 NIST 等國際框架精神一致）分為六步，順序務必背熟：</p>
+<ol>
+<li><span style="color:#d32f2f"><strong>準備（Preparation）</strong></span>：事前工作。建立政策、團隊、工具（日誌集中保存、鑑識工具）、備份與演練。這一步決定了事故發生時能多快反應。</li>
+<li><span style="color:#d32f2f"><strong>偵測與分析（Detection &amp; Analysis）</strong></span>：從監控告警、使用者通報、日誌異常中發現事故，判斷其性質、範圍與嚴重程度：哪些系統受影響？資料是否外洩？攻擊是否仍在進行？</li>
+<li><span style="color:#d32f2f"><strong>圍堵（Containment）</strong></span>：先止血，防止損害擴大。例如隔離受感染主機（斷網但不關機，以保留記憶體證據）、停用被盜帳號、封鎖惡意 IP。圍堵分短期（立即隔離）與長期（在修復前維持隔離狀態）。</li>
+<li><span style="color:#d32f2f"><strong>根除（Eradication）</strong></span>：清除威脅根源：移除惡意程式、修補被利用的漏洞、重設被竊取的密碼、刪除攻擊者建立的後門帳號。</li>
+<li><span style="color:#d32f2f"><strong>復原（Recovery）</strong></span>：將系統回復到正常運作：從乾淨備份還原、逐步恢復服務、加強監控確認沒有殘留問題，再正式上線。</li>
+<li><span style="color:#d32f2f"><strong>事後檢討（Lessons Learned）</strong></span>：事故結束後開檢討會，記錄發生經過、處置得失、改進事項，更新計畫與防護措施。目的是讓同樣的事故不再發生，或下次處理得更快。</li>
+</ol>
+<p>情境判讀範例：發現伺服器中勒索軟體後，資訊人員先把該主機從網路隔離——這是圍堵，不是根除；之後重灌系統、修補漏洞——根除；從備份還原資料並恢復服務——復原；下週開會檢討為什麼備份曾經失敗——事後檢討。</p>
+<p>幾個重要觀念：<span style="color:#d32f2f"><strong>證據保全</strong></span>——處理過程中應保留日誌與系統映像，避免一上來就重灌而銷毀證據，影響後續調查與法律程序；<span style="color:#d32f2f"><strong>通報</strong></span>——依事故性質，可能需通報主管機關、受影響的客戶或當事人（個資外洩的通報見第 6 節）；<span style="color:#d32f2f"><strong>溝通</strong></span>——對外說法應由指定窗口統一發布，避免資訊混亂。</p>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱： 第一，順序陷阱：圍堵在根除之前——先止血、再清毒；選項常把兩者對調。第二，「準備」是流程的一部分且排第一，題目問「應變流程的第一步」不要選偵測。第三，事後檢討不是可有可無的收尾，而是正式階段，目的在改進；「事故處理完就結束、不必檢討」是錯誤敘述。第四，立即關機重灌未必正確：可能銷毀證據，且若未先圍堵，攻擊者可能已擴散到其他主機。</mark></p>
+</blockquote>
+<h3>第 3 節：營運持續——BCP 與 DRP 的分工</h3>
+<p>天災、火災、勒索軟體、供應商倒閉，都可能讓組織的關鍵業務停擺。<span style="color:#d32f2f"><strong>營運持續管理</strong></span>回答的問題是：出事時，哪些業務必須先恢復、多久內恢復、用什麼替代方式撐過去？</p>
+<p><span style="color:#d32f2f"><strong>BCP（Business Continuity Plan，營運持續計畫）</strong></span>：範圍涵蓋整個組織的業務層面。內容包括：<span style="color:#d32f2f"><strong>業務衝擊分析（BIA）</strong></span>——盤點關鍵業務流程、停擺造成的損失、恢復優先順序；替代作業方式（例如系統全毀時先用人工流程處理訂單）；人員、場所、供應商的備援安排。BCP 關心的是「生意不能停」，不只資訊系統。</p>
+<p><span style="color:#d32f2f"><strong>DRP（Disaster Recovery Plan，災難復原計畫）</strong></span>：BCP 的子集，聚焦資訊系統層面：資料備份在哪、備援機房如何啟動、系統還原的步驟與順序、網路如何切換。DRP 關心的是「系統與資料怎麼救回來」。</p>
+<p>白話例子：餐廳廚房失火，BCP 是「先用外送平台接單、借用分店廚房出餐、通知已訂位客人」這類讓生意繼續的安排；DRP 是「訂位系統與會員資料從雲端備份還原到新電腦」這類 IT 復原工作。DRP 做得再好，若沒人想過客人與員工怎麼安排，生意還是停擺；反之只有 BCP 沒有 DRP，資料救不回來也無法真正恢復。</p>
+<p>配套概念：<span style="color:#d32f2f"><strong>異地備援</strong></span>——備份或備援系統放在不同地點，避免同一場災害同時毀掉正本與備份；<span style="color:#d32f2f"><strong>備援站點</strong></span>依就緒程度分熱站（設備齊全、資料即時同步，可快速接手）、暖站（有設備但需還原資料）、冷站（只有空間與基本設施，建置最慢但成本最低），成本與復原速度成正比；<span style="color:#d32f2f"><strong>演練</strong></span>——計畫寫好不算數，要定期測試（桌面推演、局部演練、全面演練），否則真正出事時常發現備份壞了、聯絡人離職了。</p>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱： BCP 與 DRP 的範圍大小是必考：BCP 大（全組織業務）、DRP 小（IT 系統復原），且 DRP 是 BCP 的一部分。選項若說「DRP 涵蓋人員與業務流程安排、BCP 只管資料備份」，正好說反。另一個陷阱：BIA（業務衝擊分析）是制定 BCP 的前置步驟，用來決定恢復優先順序，不是事故發生後才做的事。</mark></p>
+</blockquote>
+<h3>第 4 節：RTO 與 RPO——兩個復原目標</h3>
+<p>規劃復原時用兩個指標量化「能容忍多少損失」：</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>RTO（Recovery Time Objective，復原時間目標）</strong></span>：從事故發生（或宣告災難）到系統恢復可用，所能容忍的最長時間。RTO 越小，要求恢復越快，成本越高。例如 RTO 4 小時，代表系統最多只能停 4 小時。</li>
+<li><span style="color:#d32f2f"><strong>RPO（Recovery Point Objective，復原點目標）</strong></span>：能容忍遺失多少資料，以時間表示。例如 RPO 1 小時，代表最多只能遺失最近 1 小時的資料，因此備份（或資料同步）間隔必須不超過 1 小時。</li>
+</ul>
+<p>白話例子：電商網站 RTO 2 小時、RPO 15 分鐘，意思是：網站掛掉後 2 小時內要恢復，且訂單資料最多遺失 15 分鐘內的。兩者一個管「停多久」，一個管「掉多少資料」，不要混淆。</p>
+<p>RTO／RPO 由 BIA 依業務重要性決定：核心交易系統要求嚴格（分鐘級），內部檔案分享可以寬鬆（天級）。指標訂得越嚴格，備援成本越高（即時同步、熱站），所以不是越小越好，而是與業務損失平衡。</p>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱： RTO 與 RPO 定義對調是最常見的陷阱題。記法：RTO 的 T 是 Time（停機時間），RPO 的 P 是 Point（資料的時間點）。情境題給「每日凌晨備份一次」，問 RPO 約為何——答案是最多遺失約 24 小時資料，RPO 約 24 小時。另注意：RPO 決定備份頻率，RTO 決定還原速度與備援等級。</mark></p>
+</blockquote>
+<h3>第 5 節：備份策略概念</h3>
+<p>備份是復原的最後防線，尤其面對勒索軟體。基本原則：</p>
+<p><span style="color:#d32f2f"><strong>3-2-1 原則</strong></span>：至少保留 <span style="color:#d32f2f"><strong>3</strong></span> 份資料副本，存放在 <span style="color:#d32f2f"><strong>2</strong></span> 種不同媒體／儲存方式，其中 <span style="color:#d32f2f"><strong>1</strong></span> 份放在異地（或離線）。目的是避免單一故障、單一災害或勒索軟體同時毀掉所有副本。進階做法強調至少一份離線或不可變（immutable）備份，讓勒索軟體即使入侵也無法加密或刪除備份。</p>
+<p><span style="color:#d32f2f"><strong>備份類型</strong></span>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>類型</th>
+<th>做法</th>
+<th>備份速度／空間</th>
+<th>還原方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整備份（Full）</td>
+<td>備份全部資料</td>
+<td>最慢、最占空間</td>
+<td>只需最新一份完整備份</td>
+</tr>
+<tr>
+<td>增量備份（Incremental）</td>
+<td>只備份自上次備份（任何類型）以來變更的部分</td>
+<td>最快、最省空間</td>
+<td>完整備份＋其後每一份增量，依序還原</td>
+</tr>
+<tr>
+<td>差異備份（Differential）</td>
+<td>備份自上次完整備份以來變更的全部</td>
+<td>中等</td>
+<td>完整備份＋最新一份差異</td>
+</tr>
+</tbody>
+</table></div>
+<p>記憶訣竅：增量是「跟上次比」，差異是「跟完整備份比」。增量備份快但還原慢且環環相扣（一份損壞影響後續）；差異備份還原簡單，但備份量隨時間長大。</p>
+<p><span style="color:#d32f2f"><strong>還原測試</strong></span>：備份完成不等於能還原。應定期實際測試還原，確認備份檔未損壞、流程可行、時間符合 RTO。資安圈名言：「沒測試過的備份，等於沒有備份。」同時要保護備份本身的存取權限，避免攻擊者先刪備份再加密主系統。</p>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱： 增量與差異的定義對調是經典陷阱，抓住比較基準（上次備份 vs 上次完整備份）。另一個陷阱：把備份放在同一台伺服器的另一個資料夾，不符合異地／離線原則，勒索軟體或硬碟故障會一併毀掉。「有備份就不用演練還原」也是錯誤敘述。</mark></p>
+</blockquote>
+<h3>第 6 節：資安法規——資通安全管理法與個人資料保護法</h3>
+<p>法規題的原則：考的是適用對象、核心義務與當事人權利這類「原則性」內容，不必背罰則金額；不確定的數字寧可不記，也不要猜。</p>
+<p><span style="color:#d32f2f"><strong>資通安全管理法（資安法）</strong></span>：台灣規範資通安全的專法。適用對象以<span style="color:#d32f2f"><strong>公務機關</strong></span>為主，並及於經主管機關指定的<span style="color:#d32f2f"><strong>關鍵基礎設施提供者</strong></span>（如能源、交通、金融、醫療等攸關民生與國安的領域）。核心要求包括：機關應訂定資通安全維護計畫、配置資安人力與資源、落實資通系統分級與防護措施、辦理資安稽核與教育訓練；發生資通安全事件時，應依規定<span style="color:#d32f2f"><strong>通報</strong></span>並進行應變處置。立法精神是讓政府與關鍵基礎設施的資安管理有法源依據、有一致的最低標準。一般民間企業若非關鍵基礎設施提供者，原則上不直接受資安法規範，但可能受個資法、公司治理或產業法規（如金融業資安規範）約束。</p>
+<p><span style="color:#d32f2f"><strong>個人資料保護法（個資法）</strong></span>：規範個人資料的蒐集、處理與利用，適用對象廣泛——公務機關與非公務機關（企業、團體、個人在業務上蒐集個資者）都適用。重點如下：</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>告知義務</strong></span>：蒐集個資時，原則上應向當事人告知蒐集者的身分、蒐集目的、資料類別、利用期間與對象、當事人可行使的權利等事項；蒐集與利用應在特定目的範圍內，並有合法依據（例如經當事人同意、履行契約所必需、法律明文規定等）。</li>
+<li><span style="color:#d32f2f"><strong>當事人權利</strong></span>：當事人對其個人資料享有查詢／閱覽、請求製給複製本、補充或更正、請求停止蒐集處理利用、請求刪除等權利，原則上不得以契約預先拋棄或限制。</li>
+<li><span style="color:#d32f2f"><strong>安全維護義務</strong></span>：保有個資者應採取適當的安全措施，防止資料被竊取、竄改、毀損或洩漏；這正是資安措施（如存取控制、加密、備份）的法律依據之一。</li>
+<li><span style="color:#d32f2f"><strong>資料外洩通報</strong></span>：個資遭竊取、洩漏、竄改或其他侵害時，保有者應查明後，以適當方式<span style="color:#d32f2f"><strong>通知當事人</strong></span>；依現行規定與主管機關要求，特定情形下並應通報主管機關。原則是不得隱匿、應儘速讓受影響者知情以便自保（如更改密碼、留意詐騙）。</li>
+</ul>
+<p>白話例子：電商網站註冊頁面寫明「蒐集姓名、地址是為了出貨與客服，保存至會員關係結束」——這是告知義務；會員要求刪除帳號與個資、業者原則上應配合——這是當事人權利；業者資料庫被入侵、會員名單外洩，業者查明後通知會員並提醒防詐——這是外洩通報。</p>
+<blockquote>
+<p><mark style="background:#fff59d">常考陷阱： 第一，資安法與個資法的適用對象不同：資安法以公務機關與關鍵基礎設施提供者為主，個資法則廣泛適用於蒐集個資的公私部門；題目問「一般民間企業蒐集客戶個資主要受哪部法規範」，答案是個資法。第二，告知義務發生在「蒐集時」，不是外洩後才告知蒐集目的；外洩後的是「通知當事人受侵害事實」，兩者不要混為一談。第三，當事人權利包括刪除與停止利用，選項若說「當事人僅能查詢、不能請求刪除」是錯的。第四，個資蒐集應有特定目的與合法依據，「先蒐集起來以後再想用途」違反個資法精神。</mark></p>
+</blockquote>
+<hr />
+<h2><span style="color:#1565c0"><strong>三、重點整理表</strong></span></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主題</th>
+<th>一句話定義</th>
+<th>判別關鍵字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event vs Incident</td>
+<td>一般事件 vs 已造成危害需處理的事故</td>
+<td>是否需啟動應變</td>
+</tr>
+<tr>
+<td>應變流程</td>
+<td>準備→偵測分析→圍堵→根除→復原→事後檢討</td>
+<td>先止血、再清毒</td>
+</tr>
+<tr>
+<td>圍堵</td>
+<td>隔離受害系統防止擴散</td>
+<td>斷網、停用帳號</td>
+</tr>
+<tr>
+<td>根除</td>
+<td>清除威脅根源</td>
+<td>移除惡意程式、修補漏洞</td>
+</tr>
+<tr>
+<td>BCP</td>
+<td>全組織業務持續安排</td>
+<td>業務流程、人員、替代作業</td>
+</tr>
+<tr>
+<td>DRP</td>
+<td>IT 系統與資料復原</td>
+<td>備份還原、備援機房</td>
+</tr>
+<tr>
+<td>BIA</td>
+<td>分析業務衝擊與恢復優先序</td>
+<td>BCP 前置步驟</td>
+</tr>
+<tr>
+<td>RTO</td>
+<td>能容忍的停機時間</td>
+<td>Time、恢復多快</td>
+</tr>
+<tr>
+<td>RPO</td>
+<td>能容忍的資料遺失量（以時間計）</td>
+<td>Point、備份頻率</td>
+</tr>
+<tr>
+<td>3-2-1 備份</td>
+<td>3 份副本、2 種媒體、1 份異地／離線</td>
+<td>防勒索、防單點故障</td>
+</tr>
+<tr>
+<td>增量備份</td>
+<td>與上次備份相比的變更</td>
+<td>備份快、還原需逐份</td>
+</tr>
+<tr>
+<td>差異備份</td>
+<td>與上次完整備份相比的變更</td>
+<td>還原只需完整＋最新差異</td>
+</tr>
+<tr>
+<td>資通安全管理法</td>
+<td>公務機關與關鍵基礎設施的資安規範</td>
+<td>通報、維護計畫、分級防護</td>
+</tr>
+<tr>
+<td>個人資料保護法</td>
+<td>個資蒐集處理利用的規範</td>
+<td>告知義務、當事人權利、外洩通知</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>四、練習題（共 10 題）</h2>
+<p><span style="color:#d32f2f"><strong>1.</strong></span> 伺服器遭勒索軟體加密，資訊人員發現後第一時間將該主機自網路隔離，避免擴散到其他主機。此動作屬於應變流程的哪個階段？
+（A）根除（B）圍堵（C）復原（D）事後檢討</p>
+<p><span style="color:#d32f2f"><strong>2.</strong></span> 下列何者是事件應變流程的正確順序？
+（A）偵測→準備→圍堵→根除→復原→檢討（B）準備→偵測分析→圍堵→根除→復原→事後檢討（C）準備→圍堵→偵測分析→復原→根除→檢討（D）偵測→根除→圍堵→復原→準備→檢討</p>
+<p><span style="color:#d32f2f"><strong>3.</strong></span> 關於 BCP 與 DRP，下列敘述何者正確？
+（A）DRP 範圍大於 BCP（B）BCP 只處理資料備份還原（C）DRP 是 BCP 的一部分，聚焦 IT 系統復原（D）兩者完全相同，只是名稱不同</p>
+<p><span style="color:#d32f2f"><strong>4.</strong></span> 某系統要求事故後 4 小時內恢復服務，且資料最多遺失 30 分鐘內的異動。此要求中的「4 小時」與「30 分鐘」分別是？
+（A）RPO 與 RTO（B）RTO 與 RPO（C）兩者皆為 RTO（D）兩者皆為 RPO</p>
+<p><span style="color:#d32f2f"><strong>5.</strong></span> 公司每週日做完整備份，週一至週六只備份「自上次完整備份以來」變更的資料。週一至週六的備份屬於？
+（A）增量備份（B）差異備份（C）完整備份（D）鏡像備份</p>
+<p><span style="color:#d32f2f"><strong>6.</strong></span> 下列哪種備份安排最符合 3-2-1 原則的精神？
+（A）同一台伺服器兩個資料夾各存一份（B）本機一份、外接硬碟一份、雲端異地一份（C）只存一份在雲端（D）三份都放在同一間機房的 NAS</p>
+<p><span style="color:#d32f2f"><strong>7.</strong></span> 關於備份，下列敘述何者正確？
+（A）備份完成訊息顯示成功，即可確定能還原（B）應定期實際測試還原，確認備份可用（C）備份放在與主系統相同的權限下最方便管理（D）有了備份就不必做事件應變計畫</p>
+<p><span style="color:#d32f2f"><strong>8.</strong></span> 資通安全管理法的主要適用對象為何？
+（A）所有民間企業（B）公務機關及關鍵基礎設施提供者（C）僅限金融業（D）僅限個人使用者</p>
+<p><span style="color:#d32f2f"><strong>9.</strong></span> 電商業者在註冊頁面說明蒐集姓名、地址的目的、利用期間與當事人權利。這是落實個資法的哪項要求？
+（A）外洩通報（B）告知義務（C）當事人刪除權（D）安全維護義務的全部內容</p>
+<p><span style="color:#d32f2f"><strong>10.</strong></span> 業者發現會員個資遭竊取外洩，依個資法原則，下列處置何者正確？
+（A）隱匿不說，避免商譽受損（B）查明後以適當方式通知受影響當事人，並依規定通報主管機關（C）只通知主管機關，不必通知當事人（D）等當事人主動詢問再說明</p>
+<hr />
+<h2><span style="color:#2e7d32"><strong>五、答案與解析</strong></span></h2>
+<p><span style="color:#d32f2f"><strong>1.（B）</strong></span> 隔離主機防止擴散是圍堵（先止血）。移除惡意程式、修補漏洞才是根除；還原資料恢復服務是復原。</p>
+<p><span style="color:#d32f2f"><strong>2.（B）</strong></span> 正確順序：準備→偵測與分析→圍堵→根除→復原→事後檢討。準備在事前、排第一；圍堵在根除之前。</p>
+<p><span style="color:#d32f2f"><strong>3.（C）</strong></span> BCP 涵蓋全組織業務持續，DRP 是其子集，聚焦 IT 系統與資料復原。A、B 把範圍說反，D 錯誤。</p>
+<p><span style="color:#d32f2f"><strong>4.（B）</strong></span> 恢復服務的時間上限是 RTO（Time）；可容忍的資料遺失量是 RPO（Point）。</p>
+<p><span style="color:#d32f2f"><strong>5.（B）</strong></span> 與「上次完整備份」相比的變更，是差異備份。增量是與「上次備份（任何類型）」相比。</p>
+<p><span style="color:#d32f2f"><strong>6.（B）</strong></span> 三份副本、不同媒體／方式、其中一份異地（雲端），符合 3-2-1。A、D 副本都在同一地點，單一災害會全毀；C 只有一份。</p>
+<p><span style="color:#d32f2f"><strong>7.（B）</strong></span> 沒測試過的備份等於沒有備份，必須定期實際還原測試。A、C、D 都是常見錯誤觀念。</p>
+<p><span style="color:#d32f2f"><strong>8.（B）</strong></span> 資安法以公務機關為主，並及於關鍵基礎設施提供者。一般民間企業蒐集個資主要受個資法規範。</p>
+<p><span style="color:#d32f2f"><strong>9.（B）</strong></span> 蒐集時說明目的、期間、權利等，是告知義務。外洩通報是事故發生後的通知，時機不同。</p>
+<p><span style="color:#d32f2f"><strong>10.（B）</strong></span> 個資受侵害時應查明後通知當事人，並依規定通報主管機關，不得隱匿。A、C、D 都違反通報與通知原則。</p>
+<hr />
+<h2>六、本週複習清單</h2>
+<ul>
+<li><input type="checkbox" disabled> 能默寫應變流程六階段，並各舉一個動作例子</li>
+<li><input type="checkbox" disabled> 能分辨圍堵（止血）與根除（清毒）的情境</li>
+<li><input type="checkbox" disabled> 能說明 BCP 與 DRP 的範圍差異，及 BIA 的角色</li>
+<li><input type="checkbox" disabled> 能用一句話分辨 RTO（停多久）與 RPO（掉多少資料）</li>
+<li><input type="checkbox" disabled> 能說明 3-2-1 備份原則與還原測試的重要性</li>
+<li><input type="checkbox" disabled> 能分辨增量與差異備份的比較基準</li>
+<li><input type="checkbox" disabled> 能說出資通安全管理法的適用對象與核心要求</li>
+<li><input type="checkbox" disabled> 能列出個資法的告知義務、當事人權利與外洩通知原則</li>
+<li><input type="checkbox" disabled> 練習題錯題已重看解析，並能說出每個錯誤選項錯在哪裡</li>
+</ul>
+</main>
+</body>
+</html>

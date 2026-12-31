@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPAS 資訊安全工程師（初級）讀書講義 — 第 1 週</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+ font-size:17px;line-height:1.75;color:#212121;background:#fafafa;margin:0;padding:20px 16px 60px}
+main{max-width:820px;margin:0 auto;background:#fff;padding:24px 22px;border-radius:12px;
+ box-shadow:0 1px 6px rgba(0,0,0,.08)}
+h1{font-size:1.55em;line-height:1.4;border-bottom:3px solid #d32f2f;padding-bottom:.3em}
+h2{font-size:1.3em;margin-top:1.6em;border-bottom:1px solid #e0e0e0;padding-bottom:.2em}
+h3{font-size:1.12em;margin-top:1.3em}
+a{color:#1565c0;word-break:break-all}
+code{background:#f1f1f1;padding:.1em .35em;border-radius:4px;font-size:.92em;word-break:break-all}
+pre{background:#263238;color:#eceff1;padding:14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;color:inherit}
+blockquote{border-left:4px solid #ffb300;background:#fff8e1;margin:1em 0;padding:.5em 1em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0}
+table{border-collapse:collapse;min-width:100%;font-size:.95em}
+th,td{border:1px solid #cfd8dc;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eceff1}
+tr:nth-child(even) td{background:#fafafa}
+mark{padding:.05em .15em;border-radius:3px}
+li{margin:.35em 0}
+input[type=checkbox]{transform:scale(1.25);margin-right:.5em}
+.legend{background:#f5f5f5;border:1px solid #e0e0e0;border-radius:8px;padding:10px 16px;font-size:.95em;margin-bottom:1.2em}
+@media(max-width:600px){body{font-size:16px;padding:10px 6px 40px}main{padding:16px 14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="legend"><strong>顏色圖例：</strong><span style="color:#d32f2f"><strong>紅色粗體＝要背的重點</strong></span>　<mark style="background:#fff59d">黃底＝常考陷阱</mark>　<span style="color:#1565c0"><strong>藍色＝重點整理／速記</strong></span>　<span style="color:#2e7d32"><strong>綠色＝答案解析</strong></span></div>
+<h1>iPAS 資訊安全工程師（初級）讀書講義 — 第 1 週</h1>
+<h2>本週主題：資訊安全管理概念、CIA 三要素、ISMS／ISO 27001／PDCA、資產與風險管理基礎</h2>
+<p>考試提醒：本講義對應「資訊安全管理概論」一科。該科與「資訊安全技術概論」各 50 題單選、75 分鐘，平均 70 分且每科不低於 60 分及格。管理科的題目通常不考操作指令，而是考「觀念是否分得清楚、情境判斷是否合理」。你身為軟體工程師，技術直覺是優勢，但要特別小心：管理科的正確答案往往不是「用了最強的技術」，而是「有制度、有責任歸屬、能持續改善」。</p>
+<hr />
+<h2>學習目標</h2>
+<p>讀完本週，你應該能夠：</p>
+<ul>
+<li>說明資訊安全為什麼是管理問題，不只是技術問題，並區分人員、流程、技術三個面向。</li>
+<li>區分政策、標準、程序、指引、規範等文件層級，以及各自的強制力。</li>
+<li>正確定義機密性、完整性、可用性，並能用情境判斷被破壞的是哪一項。</li>
+<li>認識真實性、課責性、不可否認性、可靠性等延伸屬性，且不與 CIA 混淆。</li>
+<li>說明 ISMS 的目的、ISO/IEC 27001 的角色，以及它與 ISO/IEC 27002 的差別。</li>
+<li>用 PDCA 說明 ISMS 如何持續改善，並把常見活動對應到 Plan、Do、Check、Act。</li>
+<li>定義資產、威脅、弱點、風險、衝擊、可能性，並說明它們之間的關係。</li>
+<li>區分固有風險與殘餘風險，理解為什麼「零風險」通常不是管理目標。</li>
+</ul>
+<hr />
+<h2>1. 資訊安全管理概念：安全不是買設備，而是管好組織</h2>
+<h3>1.1 定義：什麼是資訊安全？什麼是資訊安全管理？</h3>
+<p>資訊安全，簡單說，是保護資訊與支撐資訊的系統，讓資訊在需要時能被正確的人正確使用，同時避免未經授權的揭露、竄改、破壞或中斷。被保護的對象不只檔案，還包括資料庫、應用程式、網路、實體設備、紙本文件，甚至人員所掌握的知識。</p>
+<p>資訊安全管理則是組織為了達成上述目標，所建立的一整套決策與運作方式：誰負責、保護什麼、保護到什麼程度、花多少成本、發生事件怎麼辦、如何知道自己做得好不好。它回答的是治理問題，而不只是工程問題。</p>
+<p>白話例子：一家公司買了很貴的防火牆（技術），但離職員工的帳號三個月沒關（流程缺失），新進員工不知道密碼不能共用（人員認知不足），最後資料還是外洩了。問題不在防火牆不夠強，而在管理沒有把人員、流程、技術串起來。</p>
+<h3>1.2 人員、流程、技術：三者缺一不可</h3>
+<p>管理科非常愛考這個三角關係。</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>人員</strong></span>：意識、教育訓練、角色責任、職務區隔、背景查核、離職交接。很多事件源自人為疏失或社交工程。</li>
+<li><span style="color:#d32f2f"><strong>流程</strong></span>：帳號申請與停用、變更管理、備份與還原、事件通報、稽核、供應商管理。流程讓正確做法可重複、可檢查。</li>
+<li><span style="color:#d32f2f"><strong>技術</strong></span>：存取控制、加密、防火牆、入侵偵測、弱點掃描、備份工具。技術是執行手段，不是目的本身。</li>
+</ul>
+<p>三者要互相配合。例如「多因素驗證」是技術，但「哪些系統必須啟用、例外如何核准、遺失裝置如何處理」是流程；「員工不把驗證碼告訴任何人」則靠教育訓練。</p>
+<h3>1.3 治理與管理責任：資安不是 IT 部門自己的事</h3>
+<p>資訊安全治理強調高階管理階層的責任：核准資安政策、提供資源、決定組織願意承受多少風險（風險胃納）、定期檢視績效。業務部門則是資訊資產的擁有者，要決定資料的重要程度；IT 或資安部門提供專業支援與控制措施。</p>
+<p>白話例子：客戶資料要保留多久、誰可以看，這不該由工程師自己猜。業務主管要依法規與業務需要決定，工程師再把決定落實成權限與刪除排程。</p>
+<p><mark style="background:#fff59d">常考陷阱：選項寫「資安完全由資訊部門負責，其他部門配合即可」通常是錯的。正確觀念是全員有責、高階主管負最終管理責任、資產擁有者對資產負責任。另一個陷阱是把「買了通過認證的產品」等同於「組織已安全」；產品只是控制措施之一，沒有流程與人員配合，效果有限。</mark></p>
+<h3>1.4 文件層級：政策、標準、程序、指引</h3>
+<p>考試常給四個名詞要你排序或配對，記住強制力由強到弱的大致順序：</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>政策（Policy）</strong></span>：高層次原則與管理意圖，例如「客戶個人資料僅得基於業務目的存取」。由高階管理階層核准，強制力最高，內容較抽象、較少變動。</li>
+<li><span style="color:#d32f2f"><strong>標準（Standard）</strong></span>：必須遵守的具體要求，例如「密碼長度與複雜度要求」「伺服器必須啟用日誌」。是政策的具體化，仍具強制力。</li>
+<li><span style="color:#d32f2f"><strong>程序（Procedure）</strong></span>：一步一步怎麼做，例如「新員工帳號開通步驟」「事件通報流程」。回答 Who、When、How。</li>
+<li><span style="color:#d32f2f"><strong>指引（Guideline）</strong></span>：建議做法，不具強制力，例如「建議使用密碼管理工具的設定方式」。提供彈性，偏離通常不算違規，但要有理由。</li>
+</ul>
+<p>白話例子：政策說「要保護客戶資料」；標準說「資料庫欄位須加密」；程序說「上線前依檢核表逐項確認並簽核」；指引說「建議用某某函式庫的範例寫法」。</p>
+<p><mark style="background:#fff59d">常考陷阱：把「指引」當成強制規定，或把「政策」寫得像操作手冊，都是層級錯置。題目若問「哪一份文件最適合由高階主管核准、宣示管理承諾」，答案是政策；若問「哪一份最適合寫逐步操作」，答案是程序。</mark></p>
+<h3>1.5 合規、法規與契約：為什麼非做不可</h3>
+<p>組織做資安，動機包括保護業務、維護信任、履行法規與契約義務。台灣常見相關法規包括個人資料保護法、資通安全管理法（適用對象以公務機關與特定非公務機關為主）等。初級考試重點通常在觀念：要先辨識組織適用的法令與契約要求，把它們轉成內部控制，並保留證據以供稽核。不要背不確定的罰則數字；題目若考法規，多半考適用對象與基本義務的判斷。</p>
+<p><mark style="background:#fff59d">常考陷阱：認為「沒有法規要求就可以不做資安」是錯的；即使法規未強制，客戶契約、產業標準與業務風險仍可能要求。反過來，通過某項認證也不等於自動符合所有法規，認證範圍與法規義務要分別確認。</mark></p>
+<hr />
+<h2>2. CIA 三要素：所有資安判斷的起點</h2>
+<p>CIA 是機密性（Confidentiality）、完整性（Integrity）、可用性（Availability）。幾乎每一道情境題，都可以先問：這件事傷害的是哪一個？</p>
+<h3>2.1 機密性：不該看的人看不到</h3>
+<p>定義：資訊僅能被經授權者存取，未經授權者無法得知內容。常見控制：存取控制、最小權限、加密、遮罩、實體門禁、資料分類標示。</p>
+<p>白話例子：薪資檔案只有人資與財務授權人員能開啟；傳輸中的密碼用加密保護，攔截者即使拿到封包也看不懂。</p>
+<p>破壞情境：帳號被盜後客戶名單被下載、員工把內部文件寄到私人信箱、螢幕被旁人偷看（肩窺）。</p>
+<h3>2.2 完整性：資料沒有被不當竄改</h3>
+<p>定義：資訊在儲存、處理、傳輸過程中保持正確、完整，未經授權或意外的修改能被防止或偵測。常見控制：雜湊與數位簽章、存取控制、輸入驗證、版本控制、變更管理、檢查碼。</p>
+<p>白話例子：轉帳金額從 1,000 元被改成 10,000 元，是完整性問題；軟體更新檔被植入惡意程式，也是完整性問題。雜湊值比對可以發現檔案被改過，但雜湊本身不負責保密。</p>
+<h3>2.3 可用性：需要用的時候用得到</h3>
+<p>定義：經授權者在需要時，能及時存取資訊與服務。常見控制：備份與還原、備援與負載平衡、容量管理、災害復原、修補與維護、抵禦分散式阻斷服務攻擊。</p>
+<p>白話例子：勒索軟體把檔案加密導致業務停擺、機房停電、資料庫當機、備份從未測試還原失敗，都是可用性受損。注意：勒索軟體同時可能涉及機密性（資料被竊）與完整性（檔案被改），要依題幹描述判斷主要傷害。</p>
+<h3>2.4 三者要平衡，不是全部拉到最高</h3>
+<p>三要素之間常有取捨。權限鎖得太死，員工無法工作，傷害可用性；為了方便把資料公開，傷害機密性；為了即時同步而跳過驗證，可能傷害完整性。管理的任務是依資產重要性與風險，決定適當的保護程度，而不是無條件追求最高規格。</p>
+<p>白話例子：公開的行銷型錄機密性要求低，可用性要求高；研發中的未公開設計圖機密性要求高，即使存取流程多一道核准也合理。</p>
+<p><mark style="background:#fff59d">常考陷阱</mark>：
+- <mark style="background:#fff59d">「加密」主要保護機密性；「雜湊／簽章」主要保護完整性（簽章另有真實性與不可否認性）。把雜湊說成加密是常見錯誤選項。</mark>
+- <mark style="background:#fff59d">「備份」主要保護可用性，不直接保護機密性；備份若未加密，反而可能成為外洩管道。</mark>
+- <mark style="background:#fff59d">題幹只說「系統被攻擊」不夠，要看結果：資料被看是機密性，被改是完整性，不能用是可用性。</mark>
+- <mark style="background:#fff59d">可用性不只防攻擊，也包含設備故障、誤刪、災害等非惡意事件。</mark></p>
+<h3>2.5 延伸屬性：真實性、課責性、不可否認性、可靠性</h3>
+<p>除了 CIA，管理與技術文件常提到：</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>真實性（Authenticity）</strong></span>：使用者或資料來源確實是其所宣稱的身分，例如數位簽章、身分驗證。</li>
+<li><span style="color:#d32f2f"><strong>課責性（Accountability）</strong></span>：行為可追溯到責任者，例如完整的日誌與稽核軌跡。</li>
+<li><span style="color:#d32f2f"><strong>不可否認性（Non-repudiation）</strong></span>：事後不能否認曾做過某行為，常見於數位簽章與交易紀錄。</li>
+<li><span style="color:#d32f2f"><strong>可靠性（Reliability）</strong></span>：系統依預期一致運作。</li>
+</ul>
+<p><mark style="background:#fff59d">常考陷阱：題目問 CIA 三要素時，不要把真實性或不可否認性選進去；但情境若強調「事後否認有簽核」，要選不可否認性，而不是完整性。日誌主要支援課責性與事件調查，不是直接的機密性控制。</mark></p>
+<hr />
+<h2>3. ISMS、ISO/IEC 27001 與 PDCA</h2>
+<h3>3.1 ISMS 是什麼</h3>
+<p>ISMS 是資訊安全管理系統（Information Security Management System）：組織用來建立、實施、運作、監控、檢討、維護與改善資訊安全的一套管理系統。它不是一套軟體，也不是一本手冊，而是一個持續運作的體系，包含政策、組織、風險評鑑、控制措施、教育訓練、稽核與改善。</p>
+<p>白話例子：把 ISMS 想成公司的「資安營運系統」。新系統上線、員工離職、發生事件、法規改變，都會觸發它重新評估與調整，而不是認證通過那天就結束。</p>
+<h3>3.2 ISO/IEC 27001 的角色</h3>
+<p>ISO/IEC 27001 是 ISMS 的要求標準，規定組織要建立 ISMS 必須滿足哪些管理要求，組織可以依它接受驗證（認證）。它採風險導向：先了解組織脈絡與利害關係人需求，訂定政策與目標，評鑑風險，選擇控制措施，運作、監控、內部稽核、管理審查，再持續改善。</p>
+<p>標準本文的主要管理要求（條文 4 到 10）可概略記為：組織脈絡、領導、規劃、支援、運作、績效評估、改善。附錄 A 則列出控制措施主題，作為選用控制的參考清單；組織要依風險決定適用與否，並在「適用性聲明（Statement of Applicability, SoA）」中說明選了哪些、為什麼選、未選的理由。</p>
+<p>ISO/IEC 27002 則是控制措施的實施指引，說明附錄 A 控制可以怎麼做，本身不是用來驗證組織的標準。</p>
+<p><mark style="background:#fff59d">常考陷阱</mark>：
+- <mark style="background:#fff59d">說「通過 ISO 27001 認證代表絕對不會發生資安事件」是錯的；認證代表管理系統符合要求並持續運作，不保證零事件。</mark>
+- <mark style="background:#fff59d">說「附錄 A 的控制每一項都必須全部實施」是錯的；要依風險與適用性決定，並在 SoA 說明。</mark>
+- <mark style="background:#fff59d">把 27002 當成可驗證的標準、或把 27001 當成技術操作手冊，都是角色混淆。</mark>
+- <mark style="background:#fff59d">認證有範圍（Scope）：例如只涵蓋某部門或某服務，不能宣稱全公司所有業務都在範圍內。</mark></p>
+<h3>3.3 PDCA：讓管理系統轉起來</h3>
+<p>PDCA 是 Plan（規劃）、Do（執行）、Check（查核）、Act（改善）的循環。ISO 管理系統標準普遍用這個邏輯（新版標準以條文結構呈現，但持續改善精神相同）。</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>Plan</strong></span>：了解脈絡、訂政策與目標、辨識資產與風險、決定風險處理與控制措施。例：今年要降低帳號盜用風險，規劃導入多因素驗證。</li>
+<li><span style="color:#d32f2f"><strong>Do</strong></span>：實施控制、教育訓練、運作流程、事件應變。例：上線多因素驗證、辦理員工宣導。</li>
+<li><span style="color:#d32f2f"><strong>Check</strong></span>：監控量測、內部稽核、管理審查、檢視事件與指標。例：統計未啟用率、稽核離職帳號是否停用。</li>
+<li><span style="color:#d32f2f"><strong>Act</strong></span>：矯正缺失、預防再發生、調整政策與目標，進入下一循環。例：發現外包人員未納入，擴大適用範圍並修訂程序。</li>
+</ul>
+<p><mark style="background:#fff59d">常考陷阱：內部稽核與管理審查屬於 Check，不是 Act；修訂政策、採取矯正措施屬於 Act。只做 Plan 與 Do、沒有 Check 與 Act，就不是完整的持續改善，題目常以此判斷組織缺了哪一環。</mark></p>
+<h3>3.4 內部稽核與管理審查不要混淆</h3>
+<p>內部稽核由相對獨立的人員檢查 ISMS 是否符合要求、是否有效實施，產出稽核發現。管理審查則由高階管理階層定期檢視績效、風險變化、資源需求與改善機會，做出決策。前者偏「查核證據」，後者偏「領導決策」。</p>
+<p>白話例子：稽核員發現三個離職帳號未停用（Check 的發現）；總經理在管理審查決定增購身分管理工具並要求人資系統自動串接（決策與資源投入），之後修訂流程屬於 Act。</p>
+<hr />
+<h2>4. 資產與風險管理基礎</h2>
+<h3>4.1 資產：任何對組織有價值、需要保護的東西</h3>
+<p>資產不只硬體。常見分類包括：資訊資產（資料庫、文件、程式碼）、軟體資產、實體資產（伺服器、筆電）、服務（雲端服務、網路）、人員（關鍵技能與知識）、無形資產（商譽、品牌）。每項重要資產應有擁有者，負責決定分類、存取與保護需求。</p>
+<p>白話例子：客戶資料庫是資訊資產；維護它的工程師知識也是資產，因為人離職、知識未文件化，系統就沒人能維護。</p>
+<h3>4.2 威脅、弱點、風險、衝擊、可能性</h3>
+<p>這組名詞是第 2 週的基礎，務必分清：</p>
+<ul>
+<li><span style="color:#d32f2f"><strong>威脅（Threat）</strong></span>：可能造成傷害的來源或事件，例如駭客攻擊、勒索軟體、火災、員工誤刪、供應商倒閉。</li>
+<li><span style="color:#d32f2f"><strong>弱點（Vulnerability）</strong></span>：可被威脅利用的缺陷，例如未修補漏洞、弱密碼、權限過大、沒有備份、未加密傳輸。</li>
+<li><span style="color:#d32f2f"><strong>風險（Risk）</strong></span>：威脅利用弱點造成傷害的可能性與衝擊的組合。概念上常寫成「風險 = 可能性 × 衝擊」，但這是幫助理解的表達，不一定是精確計算公式。</li>
+<li><span style="color:#d32f2f"><strong>可能性（Likelihood）</strong></span>：事件發生的機率或頻率，考量威脅能力、弱點暴露程度、既有控制。</li>
+<li><span style="color:#d32f2f"><strong>衝擊（Impact）</strong></span>：事件發生後的損害程度，包括財務、營運、法規、商譽、人員安全等。</li>
+</ul>
+<p>白話例子：「勒索軟體」是威脅；「備份未離線保存、系統未修補」是弱點；「業務停擺三天並支付復原成本」是衝擊；綜合判斷後「高風險」是風險結論。</p>
+<p><mark style="background:#fff59d">常考陷阱</mark>：
+- <mark style="background:#fff59d">弱密碼是弱點，不是威脅；駭客是威脅來源，不是弱點。</mark>
+- <mark style="background:#fff59d">沒有弱點，威脅難以得逞；沒有威脅，弱點不一定造成事件。風險來自兩者結合與資產價值。</mark>
+- <mark style="background:#fff59d">衝擊大不代表風險一定高，還要看可能性；可能性高但衝擊極小，風險也未必最高。</mark></p>
+<h3>4.3 固有風險與殘餘風險</h3>
+<p>固有風險是尚未採取（或不考慮）控制措施前的風險水準；殘餘風險是實施控制後仍然剩下的風險。管理決策常問：殘餘風險是否降到組織可接受的程度？若不能，要加強控制、換一種處理方式，或由有權限者正式接受並持續監控。</p>
+<p>白話例子：導入多因素驗證後，帳號盜用風險大幅下降，但仍可能因社交工程或裝置遺失發生，這就是殘餘風險，不會變成絕對的零。</p>
+<p><mark style="background:#fff59d">常考陷阱：宣稱「實施控制後風險為零」通常不合理。正確說法是降低到可接受水準，並監控殘餘風險。另一個陷阱是把「接受風險」當成「什麼都不做、沒人知道」；正式接受需要評估、核准與紀錄（第 2 週詳談）。</mark></p>
+<h3>4.4 為什麼用風險來決定保護程度</h3>
+<p>資源有限，不可能把所有資產都用最高規格保護。風險導向的做法是：先辨識重要資產與風險，把資源優先投在高風險處，並在成本與效益間取捨。花一百萬元保護價值一萬元、衝擊很小的資產，通常不合理；但若涉及法規義務或人身安全，即使財務衝擊小也可能必須做。</p>
+<p><mark style="background:#fff59d">常考陷阱：題目給兩個方案，一個技術最強但成本遠超資產價值、嚴重影響業務，另一個適度且符合風險，管理科通常選後者。記住「適當保護」與「成本效益」是管理科的核心思維。</mark></p>
+<hr />
+<h2><span style="color:#1565c0"><strong>重點整理表</strong></span></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主題</th>
+<th>核心定義</th>
+<th>白話判斷</th>
+<th>常見控制／例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>機密性</td>
+<td>未授權者看不到</td>
+<td>資料被看、被下載</td>
+<td>存取控制、加密、最小權限</td>
+</tr>
+<tr>
+<td>完整性</td>
+<td>資料未被不當竄改</td>
+<td>金額被改、檔案被植入</td>
+<td>雜湊、簽章、變更管理</td>
+</tr>
+<tr>
+<td>可用性</td>
+<td>需要時用得到</td>
+<td>系統停擺、還原失敗</td>
+<td>備份、備援、災害復原</td>
+</tr>
+<tr>
+<td>政策</td>
+<td>高層原則與承諾</td>
+<td>主管核准、抽象</td>
+<td>資安政策</td>
+</tr>
+<tr>
+<td>標準</td>
+<td>強制具體要求</td>
+<td>必須遵守的規格</td>
+<td>密碼標準</td>
+</tr>
+<tr>
+<td>程序</td>
+<td>逐步操作步驟</td>
+<td>誰、何時、怎麼做</td>
+<td>帳號開通流程</td>
+</tr>
+<tr>
+<td>指引</td>
+<td>建議做法</td>
+<td>非強制、供參考</td>
+<td>設定建議</td>
+</tr>
+<tr>
+<td>ISMS</td>
+<td>持續運作的管理系統</td>
+<td>不是軟體、不是手冊</td>
+<td>政策、風險、稽核、改善</td>
+</tr>
+<tr>
+<td>ISO 27001</td>
+<td>ISMS 要求標準，可驗證</td>
+<td>風險導向、附錄 A 選用</td>
+<td>SoA 說明適用性</td>
+</tr>
+<tr>
+<td>ISO 27002</td>
+<td>控制實施指引</td>
+<td>不用來驗證組織</td>
+<td>控制做法說明</td>
+</tr>
+<tr>
+<td>PDCA</td>
+<td>Plan-Do-Check-Act</td>
+<td>持續改善循環</td>
+<td>稽核屬 Check，矯正屬 Act</td>
+</tr>
+<tr>
+<td>威脅</td>
+<td>可能造成傷害的來源</td>
+<td>駭客、火災、誤刪</td>
+<td>威脅情資、教育訓練</td>
+</tr>
+<tr>
+<td>弱點</td>
+<td>可被利用的缺陷</td>
+<td>弱密碼、未修補</td>
+<td>修補、權限檢視</td>
+</tr>
+<tr>
+<td>風險</td>
+<td>可能性與衝擊的組合</td>
+<td>不是單看衝擊</td>
+<td>風險評鑑與處理</td>
+</tr>
+<tr>
+<td>殘餘風險</td>
+<td>控制後剩下的風險</td>
+<td>不會絕對為零</td>
+<td>監控與正式接受</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>練習題（先作答，再看文末答案）</h2>
+<ol>
+<li>
+<p>公司買了先進防火牆，但離職員工帳號長期未停用導致資料外洩。這最能說明什麼？
+   A. 防火牆技術不夠先進　B. 資安需要人員、流程、技術配合　C. 只要加密即可解決　D. 資安是 IT 部門單獨責任</p>
+</li>
+<li>
+<p>客戶名單被未授權者下載，主要破壞了哪一項？
+   A. 機密性　B. 完整性　C. 可用性　D. 可靠性</p>
+</li>
+<li>
+<p>轉帳金額在傳輸中被竄改，主要破壞了哪一項？
+   A. 機密性　B. 完整性　C. 可用性　D. 課責性</p>
+</li>
+<li>
+<p>備份從未測試，災害發生時無法還原，主要影響哪一項？
+   A. 機密性　B. 完整性　C. 可用性　D. 真實性</p>
+</li>
+<li>
+<p>下列哪一份文件最適合由高階主管核准、宣示管理承諾與原則？
+   A. 操作指引　B. 資安政策　C. 逐步程序　D. 設定範例</p>
+</li>
+<li>
+<p>關於指引（Guideline），下列何者正確？
+   A. 強制力最高　B. 由高階主管核准原則　C. 屬建議做法，通常不具強制力　D. 必須逐步簽核</p>
+</li>
+<li>
+<p>關於 ISO/IEC 27001，下列何者正確？
+   A. 附錄 A 控制必須全部實施　B. 通過認證保證零資安事件　C. 依風險決定控制適用性並以 SoA 說明　D. 它是技術操作手冊</p>
+</li>
+<li>
+<p>內部稽核發現離職帳號未停用，在 PDCA 中主要屬於哪一階段？
+   A. Plan　B. Do　C. Check　D. Act</p>
+</li>
+<li>
+<p>「員工使用弱密碼」在風險用語中屬於什麼？
+   A. 威脅　B. 弱點　C. 衝擊　D. 殘餘風險</p>
+</li>
+<li>
+<p>實施多因素驗證後仍存在社交工程盜用可能，這剩下的風險稱為？
+    A. 固有風險　B. 殘餘風險　C. 威脅　D. 資產價值</p>
+</li>
+</ol>
+<hr />
+<h2><span style="color:#2e7d32"><strong>答案與逐題解析</strong></span></h2>
+<ol>
+<li><span style="color:#d32f2f"><strong>B</strong></span>。設備再強，流程（停用帳號）與人員管理缺失仍會出事，資安是三者配合；D 錯在責任不只 IT。</li>
+<li><span style="color:#d32f2f"><strong>A</strong></span>。未授權者取得資料內容，是機密性受損。</li>
+<li><span style="color:#d32f2f"><strong>B</strong></span>。資料內容被不當修改，是完整性受損；加密防看、雜湊／簽章助於偵測竄改。</li>
+<li><span style="color:#d32f2f"><strong>C</strong></span>。需要時無法取用與還原，是可用性受損；備份要定期測試還原才算有效。</li>
+<li><span style="color:#d32f2f"><strong>B</strong></span>。政策是高層原則與承諾；程序寫步驟，指引是建議。</li>
+<li><span style="color:#d32f2f"><strong>C</strong></span>。指引提供建議與彈性，強制力最低。</li>
+<li><span style="color:#d32f2f"><strong>C</strong></span>。27001 採風險導向，附錄 A 依適用性選用並在 SoA 說明；認證不保證零事件。</li>
+<li><span style="color:#d32f2f"><strong>C</strong></span>。稽核與量測是 Check；之後修訂流程、矯正缺失才是 Act。</li>
+<li><span style="color:#d32f2f"><strong>B</strong></span>。弱密碼是可被利用的缺陷；駭客或攻擊才是威脅。</li>
+<li><span style="color:#d32f2f"><strong>B</strong></span>。控制實施後仍剩下的風險是殘餘風險，需監控或正式接受，不會絕對為零。</li>
+</ol>
+<hr />
+<h2>本週複習清單</h2>
+<ul>
+<li><input type="checkbox" disabled> 能用一句話分別定義機密性、完整性、可用性，並各舉一個破壞情境。</li>
+<li><input type="checkbox" disabled> 能區分政策、標準、程序、指引的強制力與用途。</li>
+<li><input type="checkbox" disabled> 能說明為什麼資安不是 IT 部門單獨的責任。</li>
+<li><input type="checkbox" disabled> 能說明 ISMS 不是軟體，並區分 ISO 27001 與 27002。</li>
+<li><input type="checkbox" disabled> 能把規劃、實施、稽核、矯正正確對應到 PDCA。</li>
+<li><input type="checkbox" disabled> 能區分資產、威脅、弱點、可能性、衝擊、風險。</li>
+<li><input type="checkbox" disabled> 能說明固有風險與殘餘風險的差別，以及為什麼零風險不切實際。</li>
+<li><input type="checkbox" disabled> 練習題錯題已回頭重讀對應章節，並能說出每個錯誤選項錯在哪裡。</li>
+</ul>
+</main>
+</body>
+</html>
